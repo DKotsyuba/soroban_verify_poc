@@ -4,6 +4,32 @@ This repository is an ultra-minimal proof-of-concept / proof-of-physics for a So
 
 It is **not** the production service. There is no API, database, queue, hosted verifier fleet, Rust helper, package registry, IPFS integration, or federation layer here. The only implementation is a Python standard-library script that shells out to Docker.
 
+## Quick start
+
+Clone this repository and run the whole demo with one command:
+
+```sh
+./run_demo.sh
+```
+
+The demo clones the public `stellar/soroban-examples` repository into a temporary work directory, builds the `hello_world` contract, then runs three verification cases: `exact`, `code_match_meta_diff`, and `mismatch`. It prints `DEMO PASSED` only when all three verdicts match expectations.
+
+Required local tools:
+
+- Docker CLI with the Docker daemon running.
+- Python 3.11+.
+- `git`.
+
+`run_demo.sh` auto-detects `arm64`/`aarch64` and `x86_64`/`amd64` hosts and selects the matching digest-pinned `stellar-cli:27.0.0` image. To use a different digest or platform, override both values with environment variables:
+
+```sh
+IMAGE='docker.io/stellar/stellar-cli:27.0.0@sha256:<single-arch-digest>' \
+PLATFORM='linux/arm64' \
+./run_demo.sh
+```
+
+The detailed manual instructions below are still useful for inspecting or reproducing individual steps, but `run_demo.sh` is the easiest path for a complete demo.
+
 ## What problem this demonstrates
 
 Soroban contracts are deployed as Wasm bytes. Once a contract is on-chain, the deployed artifact is opaque unless there is a trustworthy way to connect those bytes back to a source tree and build recipe.
