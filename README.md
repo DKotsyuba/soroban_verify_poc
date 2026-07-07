@@ -1,6 +1,6 @@
 # Soroban Verify PoC
 
-This repository is an ultra-minimal proof-of-concept / proof-of-physics for a Soroban contract source verification service. It is the pre-MVP demo behind an SCF RFP proposal: small enough to read in one sitting, concrete enough to prove the verification mechanics, and intentionally disposable.
+This repository is an ultra-minimal proof-of-concept (PoC) / proof-of-physics for a Soroban contract source verification service. It is the PoC behind an SCF RFP proposal: small enough to read in one sitting, concrete enough to prove the verification mechanics, and intentionally disposable.
 
 It is **not** the production service. There is no API, database, queue, hosted verifier fleet, Rust helper, package registry, IPFS integration, or federation layer here. The only implementation is a Python standard-library script that shells out to Docker.
 
